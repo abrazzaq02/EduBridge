@@ -6,6 +6,7 @@ import { ChartNoAxesColumn, Settings } from "lucide-react";
 import { NAV_ITEMS } from "./nav";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
+import { FocusTicker } from "@/components/home/focus-ticker";
 import { cn } from "cn";
 
 function isActive(pathname: string, href: string) {
@@ -88,6 +89,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 pt-5 pb-28 md:px-8 md:pt-8 md:pb-12">
           {children}
         </main>
+
+        <FocusTicker />
 
         {/* Mobile bottom tabs */}
         <nav
