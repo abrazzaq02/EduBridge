@@ -68,6 +68,21 @@ export function toAiError(e: unknown): AiError {
 }
 
 /**
+ * Gemini accepts a subset of JSON Schema. Drop meta keys it doesn't need;
+ * Zod re-validates the exact shape (including no extra keys) afterwards.
+ */
+function toGeminiSchema(node: unknown): unknown {
+  if (Array.isArray(node)) return node.map(toGeminiSchema);
+  if (!node || typeof node !== "object") return node;
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(node)) {
+    if (k === "$schema" || k === "additionalProperties") continue;
+    out[k] = toGeminiSchema(v);
+  }
+  return out;
+}
+
+/**
  * Ask Gemini for JSON matching `schema`. Uses structured output
  * (responseMimeType + responseJsonSchema) and validates with Zod.
  * If the output is malformed it retries once, then throws a friendly error.
@@ -81,9 +96,7 @@ export async function generateJson<T extends z.ZodType>(opts: {
   temperature?: number;
 }): Promise<z.infer<T>> {
   const ai = getClient();
-  // Gemini accepts a JSON Schema subset; drop the "$schema" meta key.
-  const { $schema: _meta, ...jsonSchema } = z.toJSONSchema(opts.schema, { target: "draft-7" });
-  void _meta;
+  const jsonSchema = toGeminiSchema(z.toJSONSchema(opts.schema, { target: "draft-7" }));
   let lastProblem = "";
 
   for (let attempt = 0; attempt < 2; attempt++) {

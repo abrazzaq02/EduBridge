@@ -87,7 +87,7 @@ export default function SettingsPage() {
   const doClear = async () => {
     await reset();
     setConfirmClear(false);
-    router.replace("/");
+    router.replace("/welcome");
   };
 
   return (
