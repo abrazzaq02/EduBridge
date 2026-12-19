@@ -1,0 +1,218 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------
+   EduBridge design tokens
+   Brand palette (fixed in both themes) + semantic tokens (per theme).
+   ------------------------------------------------------------------ */
+@theme inline {
+  /* Brand palette */
+  --color-grape: #7c5cff;
+  --color-grape-strong: #6847f5; /* white text on this passes AA (5.5:1) */
+  --color-lilac: #c9b8ff;
+  --color-butter: #ffd84d;
+  --color-matcha: #8fd694;
+  --color-peach: #ff9f7a;
+  --color-ink: #1a1626;
+  --color-paper: #fffdf6;
+  --color-night: #15121d;
+
+  /* Semantic */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-outline: var(--outline);
+  --color-surface: var(--surface);
+  --color-link: var(--link);
+
+  --font-sans: var(--font-dm-sans);
+  --font-heading: var(--font-space-grotesk);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 2rem;
+
+  --shadow-hard: 5px 5px 0 var(--outline);
+  --shadow-hard-sm: 3px 3px 0 var(--outline);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #fffdf6;
+  --foreground: #1a1626;
+  --surface: #ffffff;
+  --outline: #1a1626;
+  --link: #6847f5;
+  --card: #ffffff;
+  --card-foreground: #1a1626;
+  --popover: #ffffff;
+  --popover-foreground: #1a1626;
+  --primary: #6847f5;
+  --primary-foreground: #ffffff;
+  --secondary: #c9b8ff;
+  --secondary-foreground: #1a1626;
+  --muted: #f3efe4;
+  --muted-foreground: #5b5470;
+  --accent: #efe9ff;
+  --accent-foreground: #1a1626;
+  --destructive: #c2261d;
+  --border: #1a1626;
+  --input: #1a1626;
+  --ring: #7c5cff;
+  --chart-1: #7c5cff;
+  --chart-2: #8fd694;
+  --chart-3: #ffd84d;
+  --chart-4: #ff9f7a;
+  --chart-5: #c9b8ff;
+}
+
+/* Night owl */
+.dark {
+  --background: #15121d;
+  --foreground: #f5f1ff;
+  --surface: #211c2e;
+  --outline: #cfc6ea;
+  --link: #b9a8ff;
+  --card: #211c2e;
+  --card-foreground: #f5f1ff;
+  --popover: #211c2e;
+  --popover-foreground: #f5f1ff;
+  --primary: #6847f5;
+  --primary-foreground: #ffffff;
+  --secondary: #c9b8ff;
+  --secondary-foreground: #1a1626;
+  --muted: #2a2439;
+  --muted-foreground: #b3a8cc;
+  --accent: #2d2640;
+  --accent-foreground: #f5f1ff;
+  --destructive: #ff8a80;
+  --border: #cfc6ea;
+  --input: #cfc6ea;
+  --ring: #b9a8ff;
+}
+@layer base {
+  * {
+    @apply border-border outline-ring/60;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: 16.5px;
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading tracking-tight;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Chunky bento card: 2px outline + hard offset shadow */
+  .card-chunky {
+    @apply rounded-3xl border-2 border-outline bg-surface text-foreground;
+    box-shadow: var(--shadow-hard);
+  }
+  .card-flat {
+    @apply rounded-3xl border-2 border-outline bg-surface text-foreground;
+  }
+  /* Pastel fills always use ink text, in both themes */
+  .fill-lilac {
+    @apply bg-lilac text-ink;
+  }
+  .fill-butter {
+    @apply bg-butter text-ink;
+  }
+  .fill-matcha {
+    @apply bg-matcha text-ink;
+  }
+  .fill-peach {
+    @apply bg-peach text-ink;
+  }
+  .fill-lilac,
+  .fill-butter,
+  .fill-matcha,
+  .fill-peach {
+    --muted-foreground: #3d3650;
+    --link: #3b22b8;
+  }
+  .sticker {
+    @apply inline-flex items-center gap-1 rounded-full border-2 border-ink px-2.5 py-0.5 text-xs font-bold text-ink;
+    transform: rotate(-3deg);
+  }
+}
+
+/* Buttons and cards "press in" */
+.press {
+  transition:
+    transform 80ms ease,
+    box-shadow 80ms ease;
+}
+.press:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: 1px 1px 0 var(--outline) !important;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+.typing-dot {
+  animation: bob 1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .press:active:not(:disabled) {
+    transform: none;
+  }
+}
